@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الفصل الأول — كود الإمبراطور</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="reading-mode">
+
+<canvas id="particles"></canvas>
+
+<!-- ░░ READING TOOLBAR ░░ -->
+<div class="reading-toolbar" id="readingToolbar">
+  <div class="toolbar-inner">
+    <a href="novel.html" class="toolbar-back">← الرواية</a>
+    <div class="toolbar-title" id="toolbarTitle"></div>
+    <div class="toolbar-controls">
+      <button class="tool-btn" id="fontDecBtn" title="تصغير الخط">A-</button>
+      <button class="tool-btn" id="fontIncBtn" title="تكبير الخط">A+</button>
+      <button class="tool-btn" id="themeBtn" title="تغيير السمة">☀</button>
+    </div>
+  </div>
+  <div class="reading-progress-bar"><div class="reading-progress-fill" id="progressFill"></div></div>
+</div>
+
+<!-- ░░ READING AREA ░░ -->
+<main class="reading-main">
+  <article class="reading-article" id="readingArticle">
+
+    <div class="chapter-header">
+      <div class="chapter-num" id="chapterNum"></div>
+      <h1 class="chapter-title" id="chapterTitle">العودة</h1>
+      <div class="chapter-ornament">✦ ✧ ✦</div>
+    </div>
+
+    <div class="chapter-body" id="chapterBody">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- CHAPTER NAV -->
+    <div class="chapter-nav">
+      <a href="#" class="chapter-nav-btn prev" id="prevChapter">
+        <span class="nav-arrow">→</span>
+        <div class="nav-info">
+          <span class="nav-label">الفصل السابق</span>
+          <span class="nav-title" id="prevTitle">—</span>
+        </div>
+      </a>
+      <a href="novel.html" class="chapter-nav-home">
+        <span>☰</span>
+        <span>قائمة الفصول</span>
+      </a>
+      <a href="#" class="chapter-nav-btn next" id="nextChapter">
+        <div class="nav-info">
+          <span class="nav-label">الفصل التالي</span>
+          <span class="nav-title" id="nextTitle">—</span>
+        </div>
+        <span class="nav-arrow">←</span>
+      </a>
+    </div>
+
+    <!-- COMMENTS -->
+    <div class="comments-section">
+      <h3 class="comments-title">✦ التعليقات ✦</h3>
+      <div class="comment-form">
+        <input type="text" class="comment-name" id="commentName" placeholder="اسمك"/>
+        <textarea class="comment-text" id="commentText" placeholder="اكتب تعليقك هنا..."></textarea>
+        <button class="comment-submit" id="commentSubmit">أرسل التعليق</button>
+        <p id="commentHint" style="display:none;color:var(--red);font-size:.82rem;margin-top:6px"></p>
+      </div>
+      <div class="comments-list" id="commentsList"></div>
+    </div>
+
+  </article>
+</main>
+
+<!-- ░░ SCROLL TO TOP ░░ -->
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script src="js/data.js"></script>
+<script src="js/chapter.js"></script>
+</body>
+</html>

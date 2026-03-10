@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>كود الإمبراطور — دار الروايات</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <span class="logo-ornament">✦</span>
+      <span class="logo-text">دار الروايات</span>
+      <span class="logo-ornament">✦</span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">الرئيسية</a>
+      <a href="index.html#novels" class="nav-link">الروايات</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">الرئيسية</a>
+  <a href="index.html#novels">الروايات</a>
+</div>
+
+<!-- ░░ NOVEL HERO ░░ -->
+<section class="novel-hero">
+  <div class="novel-hero-bg"></div>
+  <div class="novel-hero-inner">
+    <div class="novel-cover">
+      <div class="cover-art" id="novelCoverArt">
+        <div class="cover-art-inner">
+          <div class="cover-title-ar" id="coverText1">كود</div>
+          <div class="cover-title-ar2" id="coverText2">الإمبراطور</div>
+          <div class="cover-deco">✦</div>
+        </div>
+        <div class="cover-shine"></div>
+      </div>
+    </div>
+    <div class="novel-info">
+      <div class="breadcrumb"><a href="index.html">الرئيسية</a> ← <span id="breadcrumbTitle">كود الإمبراطور</span></div>
+      <div class="novel-tags" id="novelTagsEl">
+        <span class="tag">حياة ثانية</span>
+        <span class="tag">تقنية</span>
+        <span class="tag">بناء إمبراطوري</span>
+        <span class="tag status-ongoing" id="novelStatusEl">مستمرة</span>
+      </div>
+      <h1 class="novel-title" id="novelTitleEl">كود الإمبراطور</h1>
+      <div class="novel-meta-row">
+        <div class="meta-item"><span class="meta-icon">✍</span><span>لين هاو</span></div>
+        <div class="meta-item"><span class="meta-icon">📖</span><span id="novelChCountEl">فصل</span></div>
+        <div class="meta-item"><span class="meta-icon">⭐</span><span>٤.٩ / ٥</span></div>
+        <div class="meta-item"><span class="meta-icon">👁</span><span>٢.٣م مشاهدة</span></div>
+      </div>
+      <div class="novel-synopsis">
+        <p id="novelDescEl">عاد لين هاو إلى جسده وهو في الثانية والعشرين من عمره، عام ألفين وثلاثة في شنغهاي.</p>
+      </div>
+      <div class="novel-actions">
+        <a href="chapter.html" id="startReadBtn" class="btn-primary">▶ ابدأ من الفصل الأول</a>
+        <a href="chapter.html" id="lastChapterBtn" class="btn-secondary">آخر فصل</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CHAPTERS LIST ░░ -->
+<section class="chapters-section">
+  <div class="chapters-container">
+    <div class="chapters-header">
+      <h2 class="chapters-title">✦ قائمة الفصول ✦</h2>
+      <div class="chapters-controls">
+        <button class="sort-btn active" id="sortAsc">تصاعدي</button>
+        <button class="sort-btn" id="sortDesc">تنازلي</button>
+        <input type="text" class="chapter-search" id="chapterSearch" placeholder="ابحث عن فصل..."/>
+      </div>
+    </div>
+    <div class="chapters-list" id="chaptersList">
+      <!-- Populated by JS -->
+    </div>
+    <div class="chapters-pagination" id="chaptersPagination"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-ornament">✦ ✧ ✦ ✧ ✦</div>
+  <div class="footer-logo">دار الروايات</div>
+  <p class="footer-copy">جميع الحقوق محفوظة © ٢٠٢٥</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/novel.js"></script>
+</body>
+</html>

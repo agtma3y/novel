@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوحة التحكم — دار الروايات</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/admin.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="admin-body">
+
+<!-- ░░ LOGIN SCREEN ░░ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <span class="logo-ornament">✦</span>
+      <span>دار الروايات</span>
+      <span class="logo-ornament">✦</span>
+    </div>
+    <h2 class="login-title">لوحة التحكم</h2>
+    <div class="login-form">
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" autocomplete="current-password"/>
+      </div>
+      <button class="btn-gold" id="loginBtn">دخول</button>
+      <p class="login-hint">كلمة المرور الافتراضية: <strong>admin123</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ ADMIN PANEL ░░ -->
+<div class="admin-panel" id="adminPanel" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <span class="logo-ornament">✦</span>
+      <span>دار الروايات</span>
+    </div>
+    <nav class="admin-nav">
+      <button class="admin-nav-btn active" data-tab="dashboard">
+        <span class="nav-icon">📊</span> الرئيسية
+      </button>
+      <button class="admin-nav-btn" data-tab="novels">
+        <span class="nav-icon">📚</span> الروايات
+      </button>
+      <button class="admin-nav-btn" data-tab="chapters">
+        <span class="nav-icon">📄</span> الفصول
+      </button>
+      <button class="admin-nav-btn" data-tab="settings">
+        <span class="nav-icon">⚙</span> الإعدادات
+      </button>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <a href="index.html" target="_blank" class="view-site-btn">🌐 عرض الموقع</a>
+      <button class="logout-btn" id="logoutBtn">خروج</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+
+    <!-- ── DASHBOARD TAB ── -->
+    <div class="admin-tab active" id="tab-dashboard">
+      <div class="tab-header">
+        <h1 class="tab-title">لوحة التحكم</h1>
+        <span class="tab-date" id="dashDate"></span>
+      </div>
+
+      <div class="stats-cards">
+        <div class="stat-card">
+          <div class="stat-card-icon">📚</div>
+          <div class="stat-card-info">
+            <div class="stat-card-num" id="statNovels">0</div>
+            <div class="stat-card-label">رواية</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">📄</div>
+          <div class="stat-card-info">
+            <div class="stat-card-num" id="statChapters">0</div>
+            <div class="stat-card-label">فصل</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">✅</div>
+          <div class="stat-card-info">
+            <div class="stat-card-num" id="statCompleted">0</div>
+            <div class="stat-card-label">مكتملة</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🔄</div>
+          <div class="stat-card-info">
+            <div class="stat-card-num" id="statOngoing">0</div>
+            <div class="stat-card-label">مستمرة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3 class="dashboard-card-title">آخر الروايات المضافة</h3>
+          <div id="recentNovels"></div>
+        </div>
+        <div class="dashboard-card">
+          <h3 class="dashboard-card-title">آخر الفصول المضافة</h3>
+          <div id="recentChapters"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NOVELS TAB ── -->
+    <div class="admin-tab" id="tab-novels">
+      <div class="tab-header">
+        <h1 class="tab-title">إدارة الروايات</h1>
+        <button class="btn-gold" id="addNovelBtn">+ إضافة رواية</button>
+      </div>
+
+      <!-- NOVEL FORM -->
+      <div class="admin-form-card" id="novelForm" style="display:none">
+        <h3 class="form-title" id="novelFormTitle">إضافة رواية جديدة</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>عنوان الرواية *</label>
+            <input type="text" id="novelTitle" placeholder="اكتب عنوان الرواية"/>
+          </div>
+          <div class="form-group">
+            <label>الحالة</label>
+            <select id="novelStatus">
+              <option value="ongoing">مستمرة</option>
+              <option value="completed">مكتملة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>التصنيفات (افصل بينها بفاصلة)</label>
+            <input type="text" id="novelTags" placeholder="حياة ثانية, أكشن, فانتازيا"/>
+          </div>
+          <div class="form-group">
+            <label>لون الغلاف</label>
+            <div class="color-presets">
+              <div class="color-preset active" data-gradient="linear-gradient(135deg,#1a0a2e,#2d1b4e,#0d1f3c)" style="background:linear-gradient(135deg,#1a0a2e,#2d1b4e)"></div>
+              <div class="color-preset" data-gradient="linear-gradient(135deg,#2e0a0a,#4e1a1a,#1a0505)" style="background:linear-gradient(135deg,#2e0a0a,#4e1a1a)"></div>
+              <div class="color-preset" data-gradient="linear-gradient(135deg,#0d2a1a,#1a4e2e,#081a10)" style="background:linear-gradient(135deg,#0d2a1a,#1a4e2e)"></div>
+              <div class="color-preset" data-gradient="linear-gradient(135deg,#0a1a2e,#1a2e4e,#050d1a)" style="background:linear-gradient(135deg,#0a1a2e,#1a2e4e)"></div>
+              <div class="color-preset" data-gradient="linear-gradient(135deg,#1a1a0a,#2e2e1a,#0d0d05)" style="background:linear-gradient(135deg,#1a1a0a,#2e2e1a)"></div>
+              <div class="color-preset" data-gradient="linear-gradient(135deg,#2e0a1a,#4e1a2e,#1a0510)" style="background:linear-gradient(135deg,#2e0a0a,#4e1a2e)"></div>
+            </div>
+            <input type="hidden" id="novelGradient" value="linear-gradient(135deg,#1a0a2e,#2d1b4e,#0d1f3c)"/>
+          </div>
+          <div class="form-group full-width">
+            <label>وصف الرواية *</label>
+            <textarea id="novelDesc" rows="4" placeholder="اكتب وصفاً مختصراً للرواية..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-gold" id="saveNovelBtn">💾 حفظ الرواية</button>
+          <button class="btn-outline" id="cancelNovelBtn">إلغاء</button>
+        </div>
+      </div>
+
+      <!-- NOVELS TABLE -->
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="novelsTable">
+          <thead>
+            <tr>
+              <th>الغلاف</th>
+              <th>العنوان</th>
+              <th>الفصول</th>
+              <th>الحالة</th>
+              <th>التصنيفات</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="novelsTableBody"></tbody>
+        </table>
+        <div class="empty-state" id="novelsEmpty" style="display:none">
+          <div class="empty-icon">📚</div>
+          <p>لا توجد روايات بعد. أضف أولى رواياتك!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CHAPTERS TAB ── -->
+    <div class="admin-tab" id="tab-chapters">
+      <div class="tab-header">
+        <h1 class="tab-title">إدارة الفصول</h1>
+        <button class="btn-gold" id="addChapterBtn">+ إضافة فصل</button>
+      </div>
+
+      <!-- CHAPTER FORM -->
+      <div class="admin-form-card" id="chapterForm" style="display:none">
+        <h3 class="form-title" id="chapterFormTitle">إضافة فصل جديد</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>الرواية *</label>
+            <select id="chapterNovelId"></select>
+          </div>
+          <div class="form-group">
+            <label>رقم الفصل *</label>
+            <input type="number" id="chapterNum" min="1" placeholder="1"/>
+          </div>
+          <div class="form-group full-width">
+            <label>عنوان الفصل *</label>
+            <input type="text" id="chapterTitle" placeholder="اكتب عنوان الفصل"/>
+          </div>
+          <div class="form-group full-width">
+            <label>نص الفصل *</label>
+            <div class="editor-toolbar">
+              <button type="button" class="editor-btn" data-tag="p">فقرة</button>
+              <button type="button" class="editor-btn" data-tag="dialogue">حوار</button>
+              <button type="button" class="editor-btn" data-tag="scene-break">فاصل مشهد</button>
+              <button type="button" class="editor-btn" data-tag="system-box">مربع نظام</button>
+            </div>
+            <textarea id="chapterBody" rows="16" placeholder="اكتب نص الفصل هنا...&#10;&#10;كل سطر فارغ = فقرة جديدة تلقائياً"></textarea>
+            <p class="field-hint">💡 يمكنك كتابة النص بشكل عادي — سيتحول إلى فقرات تلقائياً عند النشر</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-gold" id="saveChapterBtn">💾 نشر الفصل</button>
+          <button class="btn-outline" id="cancelChapterBtn">إلغاء</button>
+        </div>
+      </div>
+
+      <!-- CHAPTER FILTER -->
+      <div class="chapter-filter-bar">
+        <label>تصفية برواية:</label>
+        <select id="chapterFilterNovel">
+          <option value="all">جميع الروايات</option>
+        </select>
+      </div>
+
+      <!-- CHAPTERS TABLE -->
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="chaptersTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الرواية</th>
+              <th>العنوان</th>
+              <th>تاريخ النشر</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="chaptersTableBody"></tbody>
+        </table>
+        <div class="empty-state" id="chaptersEmpty" style="display:none">
+          <div class="empty-icon">📄</div>
+          <p>لا توجد فصول بعد. أضف أول فصل!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS TAB ── -->
+    <div class="admin-tab" id="tab-settings">
+      <div class="tab-header">
+        <h1 class="tab-title">الإعدادات</h1>
+      </div>
+      <div class="settings-grid">
+        <div class="admin-form-card">
+          <h3 class="form-title">إعدادات الموقع</h3>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label>اسم الموقع</label>
+              <input type="text" id="siteName" placeholder="دار الروايات"/>
+            </div>
+            <div class="form-group full-width">
+              <label>وصف الموقع</label>
+              <input type="text" id="siteDesc" placeholder="اكتشف روايات استثنائية..."/>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-gold" id="saveSiteSettings">💾 حفظ الإعدادات</button>
+          </div>
+        </div>
+
+        <div class="admin-form-card">
+          <h3 class="form-title">تغيير كلمة المرور</h3>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label>كلمة المرور الحالية</label>
+              <input type="password" id="currentPass" placeholder="••••••••"/>
+            </div>
+            <div class="form-group full-width">
+              <label>كلمة المرور الجديدة</label>
+              <input type="password" id="newPass" placeholder="••••••••"/>
+            </div>
+            <div class="form-group full-width">
+              <label>تأكيد كلمة المرور</label>
+              <input type="password" id="confirmPass" placeholder="••••••••"/>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-gold" id="changePassBtn">🔐 تغيير كلمة المرور</button>
+          </div>
+        </div>
+
+        <div class="admin-form-card danger-zone">
+          <h3 class="form-title" style="color:var(--red)">منطقة الخطر</h3>
+          <p style="color:var(--txt2);font-size:.9rem;margin-bottom:16px">حذف جميع البيانات لا يمكن التراجع عنه</p>
+          <button class="btn-danger" id="clearAllBtn">🗑 حذف جميع البيانات</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ░░ MODAL ░░ -->
+<div class="modal-overlay" id="modalOverlay" style="display:none">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn-danger" id="modalConfirm">تأكيد</button>
+      <button class="btn-outline" id="modalCancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ TOAST ░░ -->
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مكتبة الروايات</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ░░ PARTICLE CANVAS ░░ -->
+<canvas id="particles"></canvas>
+
+<!-- ░░ HEADER ░░ -->
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <span class="logo-ornament">✦</span>
+      <span class="logo-text">دار الروايات</span>
+      <span class="logo-ornament">✦</span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link active">الرئيسية</a>
+      <a href="#novels" class="nav-link">الروايات</a>
+      <a href="#genres" class="nav-link">الأصناف</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<!-- ░░ MOBILE NAV ░░ -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">الرئيسية</a>
+  <a href="#novels">الروايات</a>
+  <a href="#genres">الأصناف</a>
+</div>
+
+<!-- ░░ HERO ░░ -->
+<section class="hero">
+  <div class="hero-bg-text">NOVEL</div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ مكتبة الروايات الرقمية ✦</div>
+    <h1 class="hero-title">
+      <span class="line-reveal">عالم لا حدود</span>
+      <span class="line-reveal delay-1">له من الخيال</span>
+    </h1>
+    <p class="hero-sub line-reveal delay-2"><span id="heroDesc">اكتشف روايات استثنائية</span></p>
+    <a href="#novels" class="hero-btn line-reveal delay-3">
+      <span>استكشف الروايات</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>مرر للأسفل</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ░░ STATS BAR ░░ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-num" data-target="12">0</span><span class="stat-label">رواية</span></div>
+    <div class="stat-divider">✦</div>
+    <div class="stat-item"><span class="stat-num" data-target="284">0</span><span class="stat-label">فصل</span></div>
+    <div class="stat-divider">✦</div>
+    <div class="stat-item"><span class="stat-num" data-target="47000">0</span><span class="stat-label">قارئ</span></div>
+    <div class="stat-divider">✦</div>
+    <div class="stat-item"><span class="stat-num" data-target="6">0</span><span class="stat-label">أصناف</span></div>
+  </div>
+</div>
+
+<!-- ░░ FEATURED NOVEL ░░ -->
+<section class="featured-section">
+  <div class="section-label">✦ رواية مميزة ✦</div>
+  <div class="featured-card" id="featuredCard">
+    <div class="featured-img-wrap">
+      <div class="featured-img" id="featuredImg" style="background: linear-gradient(135deg, #1a0a2e, #2d1b4e, #0d1f3c)">
+        <div class="featured-img-text" id="featuredImgText">كود<br/>الإمبراطور</div>
+        <div class="featured-glow"></div>
+      </div>
+    </div>
+    <div class="featured-info">
+      <div class="featured-tags" id="featuredTags">
+        <span class="tag">حياة ثانية</span>
+        <span class="tag">تقنية</span>
+        <span class="tag">بناء إمبراطوري</span>
+      </div>
+      <h2 class="featured-title" id="featuredTitle">كود الإمبراطور</h2>
+      <p class="featured-desc" id="featuredDesc">
+        عاد لين هاو إلى جسده وهو في الثانية والعشرين من عمره، عام ألفين وثلاثة في شنغهاي.
+        في ذهنه ذكريات عشرين سنة من المستقبل، وفي عقله نظام ذكاء اصطناعي اسمه نوفا.
+        رحلة من الصفر نحو قمة الإمبراطورية.
+      </p>
+      <div class="featured-meta">
+        <span>✍ لين هاو</span>
+        <span id="featuredChapters">📖 فصل</span>
+        <span>⭐ ٤.٩</span>
+      </div>
+      <a href="novel.html" id="featuredBtn" class="featured-btn">ابدأ القراءة</a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ GENRES ░░ -->
+<section class="genres-section" id="genres">
+  <div class="section-header">
+    <div class="section-label">✦ الأصناف ✦</div>
+    <h2 class="section-title">استكشف بالصنف</h2>
+  </div>
+  <div class="genres-grid">
+    <div class="genre-card" data-genre="reborn">
+      <div class="genre-icon">♻</div>
+      <div class="genre-name">حياة ثانية</div>
+      <div class="genre-count">٨ روايات</div>
+    </div>
+    <div class="genre-card" data-genre="cultivation">
+      <div class="genre-icon">⚡</div>
+      <div class="genre-name">تنمية القوة</div>
+      <div class="genre-count">١٢ رواية</div>
+    </div>
+    <div class="genre-card" data-genre="empire">
+      <div class="genre-icon">👑</div>
+      <div class="genre-name">بناء إمبراطوري</div>
+      <div class="genre-count">٦ روايات</div>
+    </div>
+    <div class="genre-card" data-genre="system">
+      <div class="genre-icon">💻</div>
+      <div class="genre-name">نظام خاص</div>
+      <div class="genre-count">١٠ روايات</div>
+    </div>
+    <div class="genre-card" data-genre="romance">
+      <div class="genre-icon">🌸</div>
+      <div class="genre-name">رومانسي</div>
+      <div class="genre-count">٩ روايات</div>
+    </div>
+    <div class="genre-card" data-genre="action">
+      <div class="genre-icon">⚔</div>
+      <div class="genre-name">أكشن</div>
+      <div class="genre-count">١٥ رواية</div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ NOVELS GRID ░░ -->
+<section class="novels-section" id="novels">
+  <div class="section-header">
+    <div class="section-label">✦ جميع الروايات ✦</div>
+    <h2 class="section-title">مكتبة الروايات</h2>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">الكل</button>
+    <button class="filter-btn" data-filter="ongoing">مستمرة</button>
+    <button class="filter-btn" data-filter="completed">مكتملة</button>
+    <button class="filter-btn" data-filter="new">جديدة</button>
+  </div>
+
+  <div class="novels-grid" id="novelsGrid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="site-footer">
+  <div class="footer-ornament">✦ ✧ ✦ ✧ ✦</div>
+  <div class="footer-logo">دار الروايات</div>
+  <p class="footer-copy">جميع الحقوق محفوظة © ٢٠٢٥ · <a href="admin.html" style="color:var(--muted);font-size:.8rem">⚙ لوحة التحكم</a></p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
